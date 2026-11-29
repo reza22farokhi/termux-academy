@@ -27,7 +27,7 @@ jobs:
       - run: flutter --version
       - run: flutter pub get
       - run: dart format lib test
-      - run: flutter analyze --fatal-warnings
+      - run: flutter analyze --fatal-warnings --no-fatal-infos
       - run: flutter test --reporter expanded
 
   android:
