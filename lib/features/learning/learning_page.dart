@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AcademyLesson {
@@ -46,8 +46,8 @@ class _LearningPageState extends State<LearningPage> {
       const SizedBox(height:6),const Text('درس‌ها را به ترتیب انجام بده. تکمیل و نشانک‌ها روی همین دستگاه ذخیره می‌شوند.'),
       const SizedBox(height:14),
       Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Row(children:[const Expanded(child:Text('پیشرفت دوره',style:TextStyle(fontWeight:FontWeight.bold))),Text(done.length.toString()+' از '+academyLessons.length.toString()+' درس')]),
-        const SizedBox(height:10),LinearProgressIndicator(value:ratio,minHeight:8),const SizedBox(height:6),Text((ratio*100).round().toString()+'٪ تکمیل شده'),
+        Row(children:[const Expanded(child:Text('پیشرفت دوره',style:TextStyle(fontWeight:FontWeight.bold))),Text('${done.length} از ${academyLessons.length} درس')]),
+        const SizedBox(height:10),LinearProgressIndicator(value:ratio,minHeight:8),const SizedBox(height:6),Text('${(ratio*100).round()}٪ تکمیل شده'),
       ]))),
       const SizedBox(height:12),
       SegmentedButton<bool>(segments:const[ButtonSegment(value:false,label:Text('همه درس‌ها')),ButtonSegment(value:true,label:Text('نشان‌شده‌ها'))],selected:{onlySaved},onSelectionChanged:(v)=>setState(()=>onlySaved=v.first)),
