@@ -188,44 +188,6 @@ class _CourseCard extends StatelessWidget {
   }
 }
 
-class _LearningPage extends StatelessWidget {
-  const _LearningPage();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text('دوره‌های آموزشی', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        const Text('مسیر یادگیری را از مبانی شروع کن و پس از تمرین هر درس به سراغ موضوع بعدی برو.'),
-        const SizedBox(height: 16),
-        for (final course in AcademyHomePage.courses) ...[
-          _CourseCardWide(course: course),
-          const SizedBox(height: 10),
-        ],
-      ],
-    );
-  }
-}
-
-class _CourseCardWide extends StatelessWidget {
-  const _CourseCardWide({required this.course});
-  final CourseCategory course;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: Icon(course.icon, color: course.color, size: 30),
-        title: Text(course.title),
-        subtitle: Text('${course.subtitle} • ${course.lessons} درس'),
-        trailing: const Icon(Icons.chevron_left),
-      ),
-    );
-  }
-}
-
 class _ProfilePage extends StatelessWidget {
   const _ProfilePage();
 
@@ -543,7 +505,7 @@ const termuxScripts = <TermuxScript>[
   TermuxScript(
     title: 'نمایش اطلاعات محیط',
     description: 'نمایش نام کاربر، مسیر فعلی و نسخه هسته قابل مشاهده.',
-    command: 'printf "User: %s\\nHome: %s\\nDirectory: %s\\n" "$USER" "$HOME" "$PWD"\nuname -a',
+    command: 'printf "User: %s\\nHome: %s\\nDirectory: %s\\n" "\$USER" "\$HOME" "\$PWD"\nuname -a',
     category: 'سیستم',
     level: 'مبتدی',
     explanation: 'printf متغیرهای محیطی را چاپ می‌کند و uname -a اطلاعات هسته و معماری محیط را نشان می‌دهد.',
