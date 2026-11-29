@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'features/learning/learning_page.dart';
 
 void main() {
   runApp(const TermuxAcademyApp());
@@ -50,7 +51,7 @@ class _AcademyHomePageState extends State<AcademyHomePage> {
   Widget build(BuildContext context) {
     final pages = <Widget>[
       const _DashboardPage(),
-      const _LearningPage(),
+      const LearningPage(),
       const ScriptLibraryPage(),
       const _ProfilePage(),
     ];
